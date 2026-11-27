@@ -1,0 +1,95 @@
+# Tienda de Videojuegos — Proyecto Integrador POO
+
+Proyecto Eclipse `TiendaVideojuegos` (Java 17 o superior, sin bibliotecas externas).
+
+## Cómo abrirlo y probarlo
+
+1. Eclipse → *File → Import → Existing Projects into Workspace* → seleccionar la carpeta del repo.
+2. Ejecutar `tienda.PruebasInventario` (*Run As → Java Application*). Debe terminar con `Pruebas: 35/35 correctas`.
+
+Desde terminal:
+
+```bash
+javac -encoding UTF-8 -d bin src/tienda/*.java src/tienda/excepciones/*.java
+java -cp bin tienda.PruebasInventario
+```
+
+## Estructura
+
+```text
+src/
+├── tienda/
+│   ├── Producto.java          clase abstracta base (id, nombre, precio, existencias)
+│   ├── Videojuego.java        + Plataforma, Genero
+│   ├── Consola.java           + marca, almacenamientoGB (0 = no aplica)
+│   ├── Accesorio.java         + TipoAccesorio, compatibilidad (Plataforma)
+│   ├── Plataforma.java        enum: PC, PLAYSTATION, XBOX, NINTENDO_SWITCH
+│   ├── Genero.java            enum: ACCION, AVENTURA, DEPORTES, CARRERAS, TERROR
+│   ├── TipoAccesorio.java     enum: CONTROL, AUDIFONOS, CARGADOR, ALMACENAMIENTO, OTRO
+│   ├── Inventario.java        catálogo y existencias (ArrayList<Producto>)
+│   └── PruebasInventario.java pruebas básicas del módulo
+└── tienda/excepciones/
+    ├── DatoInvalidoException.java
+    └── ProductoNoEncontradoException.java
+```
+
+## Contrato para el Integrante 2 (compras)
+
+Ambas excepciones son *checked* (`extends Exception`): hay que atraparlas con `try/catch` o declararlas con `throws`.
+
+### `Producto` (y sus subclases)
+
+| Método | Descripción |
+|---|---|
+| `int getId()` | Identificador único (no cambia). |
+| `String getNombre()` | Nombre. |
+| `double getPrecio()` | Precio actual. |
+| `int getExistencias()` | Unidades disponibles. |
+| `void setPrecio(double precio)` | Lanza `DatoInvalidoException` si es negativo o NaN. |
+| `void setExistencias(int cantidad)` | Lanza `DatoInvalidoException` si es negativo. |
+| `String getTipo()` | `"Videojuego"`, `"Consola"` o `"Accesorio"`. |
+| `String toString()` | Línea lista para mostrar en pantalla. |
+
+### `Inventario`
+
+| Método | Descripción |
+|---|---|
+| `void registrarProducto(Producto p)` | `DatoInvalidoException` si es `null` o el ID ya existe. |
+| `List<Producto> getProductos()` | Catálogo de **solo lectura**. |
+| `void mostrarProductos()` | Imprime el catálogo ordenado por nombre. |
+| `Producto buscarPorId(int id)` | `ProductoNoEncontradoException` si no existe. |
+| `List<Producto> buscarPorNombre(String texto)` | Coincidencia parcial, sin distinguir mayúsculas. Lista vacía si no hay. |
+| `int consultarExistencias(int id)` | Unidades del producto. |
+| `void modificarPrecio(int id, double precio)` | Valida el precio. |
+| `void actualizarExistencias(int id, int cambio)` | `cambio` positivo = entrada, negativo = venta. Si quedaría bajo cero lanza `DatoInvalidoException` y **no cambia nada**. |
+| `boolean hayExistencias(int id, int cantidad)` | `true` si `cantidad > 0` y hay unidades suficientes. |
+
+Ejemplo de uso al confirmar una compra:
+
+```java
+try {
+    if (inventario.hayExistencias(id, cantidad)) {
+        Producto p = inventario.buscarPorId(id);
+        double subtotal = p.getPrecio() * cantidad;
+        inventario.actualizarExistencias(id, -cantidad);
+    } else {
+        System.out.println("No hay unidades suficientes");
+    }
+} catch (ProductoNoEncontradoException e) {
+    System.out.println(e.getMessage());
+} catch (DatoInvalidoException e) {
+    System.out.println(e.getMessage());
+}
+```
+
+## Competencias de la rúbrica cubiertas por este módulo
+
+| Competencia | Dónde |
+|---|---|
+| Herencia | `Videojuego`, `Consola`, `Accesorio` extienden `Producto` (abstracta). |
+| Polimorfismo | `getTipo()` abstracto y `toString()` sobrescrito en cada subtipo; `Inventario` trabaja con `Producto`. |
+| Interfaces | `Producto implements Comparable<Producto>`; interfaz funcional `Accion` en las pruebas. |
+| Enumeraciones | `Plataforma`, `Genero`, `TipoAccesorio` (con constructor y atributo). |
+| Excepciones | `DatoInvalidoException`, `ProductoNoEncontradoException` en `tienda.excepciones`. |
+| Contenedores genéricos | `ArrayList<Producto>`, `List<Producto>`, método genérico `validarNoNulo<T>`. |
+| Investigado por cuenta propia | Streams y lambdas (`stream().filter().sorted().toList()`, `System.out::println`), `Collections.unmodifiableList`, `String.format` con `Locale`. |
