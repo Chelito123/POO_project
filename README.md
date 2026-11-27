@@ -5,7 +5,7 @@ Proyecto Eclipse `TiendaVideojuegos` (Java 17 o superior, sin bibliotecas extern
 ## Cómo abrirlo y probarlo
 
 1. Eclipse → *File → Import → Existing Projects into Workspace* → seleccionar la carpeta del repo.
-2. Ejecutar `tienda.PruebasInventario` (*Run As → Java Application*). Debe terminar con `Pruebas: 35/35 correctas`.
+2. Ejecutar `tienda.PruebasInventario` (*Run As → Java Application*). Debe terminar con `Pruebas: 37/37 correctas`.
 
 Desde terminal:
 
@@ -35,7 +35,7 @@ src/
 
 ## Contrato para el Integrante 2 (compras)
 
-Ambas excepciones son *checked* (`extends Exception`): hay que atraparlas con `try/catch` o declararlas con `throws`.
+Ambas excepciones son *checked* (`extends Exception`): hay que atraparlas con `try/catch` o declararlas con `throws`. Todos los métodos de `Inventario` que reciben un `id` lanzan `ProductoNoEncontradoException` si ese ID no existe. Los setters de `Producto` son `final`, así que ninguna subclase puede saltarse la validación.
 
 ### `Producto` (y sus subclases)
 
@@ -45,8 +45,9 @@ Ambas excepciones son *checked* (`extends Exception`): hay que atraparlas con `t
 | `String getNombre()` | Nombre. |
 | `double getPrecio()` | Precio actual. |
 | `int getExistencias()` | Unidades disponibles. |
-| `void setPrecio(double precio)` | Lanza `DatoInvalidoException` si es negativo o NaN. |
-| `void setExistencias(int cantidad)` | Lanza `DatoInvalidoException` si es negativo. |
+| `void setPrecio(double precio)` | `DatoInvalidoException` si es negativo, NaN o infinito. |
+| `void setExistencias(int cantidad)` | `DatoInvalidoException` si es negativo. |
+| `void setNombre(String nombre)` | `DatoInvalidoException` si es `null` o vacío; guarda el nombre sin espacios sobrantes. |
 | `String getTipo()` | `"Videojuego"`, `"Consola"` o `"Accesorio"`. |
 | `String toString()` | Línea lista para mostrar en pantalla. |
 
@@ -55,12 +56,12 @@ Ambas excepciones son *checked* (`extends Exception`): hay que atraparlas con `t
 | Método | Descripción |
 |---|---|
 | `void registrarProducto(Producto p)` | `DatoInvalidoException` si es `null` o el ID ya existe. |
-| `List<Producto> getProductos()` | Catálogo de **solo lectura**. |
+| `List<Producto> getProductos()` | Catálogo de **solo lectura** (vista en vivo: no registrar productos mientras se recorre). |
 | `void mostrarProductos()` | Imprime el catálogo ordenado por nombre. |
 | `Producto buscarPorId(int id)` | `ProductoNoEncontradoException` si no existe. |
-| `List<Producto> buscarPorNombre(String texto)` | Coincidencia parcial, sin distinguir mayúsculas. Lista vacía si no hay. |
+| `List<Producto> buscarPorNombre(String texto)` | Coincidencia parcial, sin distinguir mayúsculas, ordenada por nombre. Lista vacía (de solo lectura) si no hay. |
 | `int consultarExistencias(int id)` | Unidades del producto. |
-| `void modificarPrecio(int id, double precio)` | Valida el precio. |
+| `void modificarPrecio(int id, double precio)` | `DatoInvalidoException` si el precio no es válido. |
 | `void actualizarExistencias(int id, int cambio)` | `cambio` positivo = entrada, negativo = venta. Si quedaría bajo cero lanza `DatoInvalidoException` y **no cambia nada**. |
 | `boolean hayExistencias(int id, int cantidad)` | `true` si `cantidad > 0` y hay unidades suficientes. |
 
@@ -70,8 +71,8 @@ Ejemplo de uso al confirmar una compra:
 try {
     if (inventario.hayExistencias(id, cantidad)) {
         Producto p = inventario.buscarPorId(id);
-        double subtotal = p.getPrecio() * cantidad;
         inventario.actualizarExistencias(id, -cantidad);
+        System.out.println("Vendido: " + p.getNombre() + " x" + cantidad + " = $" + p.getPrecio() * cantidad);
     } else {
         System.out.println("No hay unidades suficientes");
     }

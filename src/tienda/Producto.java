@@ -47,12 +47,12 @@ public abstract class Producto implements Comparable<Producto> {
 		return existencias;
 	}
 
-	// Setters validados
-	public void setNombre(String nombre) throws DatoInvalidoException {
+	// Setters validados; son final para que ninguna subclase pueda saltarse la validacion
+	public final void setNombre(String nombre) throws DatoInvalidoException {
 		this.nombre = validarTexto("nombre", nombre);
 	}
 
-	public void setPrecio(double precio) throws DatoInvalidoException {
+	public final void setPrecio(double precio) throws DatoInvalidoException {
 		// Se escribe con ! para que tambien rechace NaN (NaN >= 0 es false)
 		if (!(precio >= PRECIO_MINIMO) || Double.isInfinite(precio)) {
 			throw new DatoInvalidoException("precio", precio, "no puede ser negativo");
@@ -60,7 +60,7 @@ public abstract class Producto implements Comparable<Producto> {
 		this.precio = precio;
 	}
 
-	public void setExistencias(int existencias) throws DatoInvalidoException {
+	public final void setExistencias(int existencias) throws DatoInvalidoException {
 		if (existencias < EXISTENCIAS_MINIMAS) {
 			throw new DatoInvalidoException("existencias", existencias, "no pueden ser negativas");
 		}

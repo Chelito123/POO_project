@@ -1,5 +1,6 @@
 package tienda;
 
+import java.lang.reflect.Modifier;
 import java.util.List;
 
 import tienda.excepciones.DatoInvalidoException;
@@ -119,6 +120,15 @@ public class PruebasInventario {
 		// Encapsulamiento de la coleccion
 		verificarExcepcion("getProductos no permite modificar la lista", UnsupportedOperationException.class,
 				() -> inventario.getProductos().add(recortada));
+
+		verificarExcepcion("buscarPorNombre vacio tambien es de solo lectura", UnsupportedOperationException.class,
+				() -> inventario.buscarPorNombre("").add(recortada));
+
+		// Los setters validados son final: una subclase no puede saltarse la validacion
+		verificar("Los setters de Producto son final",
+				Modifier.isFinal(Producto.class.getMethod("setNombre", String.class).getModifiers())
+						&& Modifier.isFinal(Producto.class.getMethod("setPrecio", double.class).getModifiers())
+						&& Modifier.isFinal(Producto.class.getMethod("setExistencias", int.class).getModifiers()));
 
 		// equals, hashCode y compareTo
 		Videojuego mismoId = new Videojuego(1, "Copia", 1, 1, Plataforma.PC, Genero.AVENTURA);

@@ -52,7 +52,7 @@ public class Inventario {
 	/** Productos cuyo nombre contiene el texto, sin distinguir mayusculas. */
 	public List<Producto> buscarPorNombre(String texto) {
 		if (texto == null || texto.isBlank()) {
-			return new ArrayList<>();
+			return List.of();
 		}
 		String buscado = texto.trim().toLowerCase(Locale.ROOT);
 		return productos.stream()
