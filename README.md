@@ -5,33 +5,47 @@ Proyecto Eclipse `TiendaVideojuegos` (Java 17 o superior, sin bibliotecas extern
 ## Cómo abrirlo y probarlo
 
 1. Eclipse → *File → Import → Existing Projects into Workspace* → seleccionar la carpeta del repo.
-2. Ejecutar `tienda.PruebasInventario` (*Run As → Java Application*). Debe terminar con `Pruebas: 37/37 correctas`.
+2. Ejecutar `PruebasInventario` (*Run As → Java Application*). Debe terminar con `Pruebas: 37/37 correctas`.
 
 Desde terminal:
 
 ```bash
-javac -encoding UTF-8 -d bin src/tienda/*.java src/tienda/excepciones/*.java
-java -cp bin tienda.PruebasInventario
+javac -encoding UTF-8 -d bin src/*.java src/iteso/libs/*/*.java
+java -cp bin PruebasInventario
 ```
 
 ## Estructura
 
+Como en los ejemplos de clase, las clases reutilizables van en paquetes `iteso.libs.<lo que hacen>` y en el paquete por defecto (`src/`) solo queda la clase con el `main`.
+
 ```text
 src/
-├── tienda/
-│   ├── Producto.java          clase abstracta base (id, nombre, precio, existencias)
-│   ├── Videojuego.java        + Plataforma, Genero
-│   ├── Consola.java           + marca, almacenamientoGB (0 = no aplica)
-│   ├── Accesorio.java         + TipoAccesorio, compatibilidad (Plataforma)
-│   ├── Plataforma.java        enum: PC, PLAYSTATION, XBOX, NINTENDO_SWITCH
-│   ├── Genero.java            enum: ACCION, AVENTURA, DEPORTES, CARRERAS, TERROR
-│   ├── TipoAccesorio.java     enum: CONTROL, AUDIFONOS, CARGADOR, ALMACENAMIENTO, OTRO
-│   ├── Inventario.java        catálogo y existencias (ArrayList<Producto>)
-│   └── PruebasInventario.java pruebas básicas del módulo
-└── tienda/excepciones/
-    ├── DatoInvalidoException.java
-    └── ProductoNoEncontradoException.java
+├── PruebasInventario.java         main: pruebas básicas del módulo
+└── iteso/libs/
+    ├── productos/
+    │   ├── Producto.java          clase abstracta base (id, nombre, precio, existencias)
+    │   ├── Videojuego.java        + Plataforma, Genero
+    │   ├── Consola.java           + marca, almacenamientoGB (0 = no aplica)
+    │   ├── Accesorio.java         + TipoAccesorio, compatibilidad (Plataforma)
+    │   ├── Plataforma.java        enum: PC, PLAYSTATION, XBOX, NINTENDO_SWITCH
+    │   ├── Genero.java            enum: ACCION, AVENTURA, DEPORTES, CARRERAS, TERROR
+    │   └── TipoAccesorio.java     enum: CONTROL, AUDIFONOS, CARGADOR, ALMACENAMIENTO, OTRO
+    ├── inventario/
+    │   └── Inventario.java        catálogo y existencias (ArrayList<Producto>)
+    └── excepciones/
+        ├── DatoInvalidoException.java
+        └── ProductoNoEncontradoException.java
 ```
+
+Imports que necesita el Integrante 2:
+
+```java
+import iteso.libs.productos.*;
+import iteso.libs.inventario.Inventario;
+import iteso.libs.excepciones.*;
+```
+
+El módulo de compras debería seguir la misma convención (por ejemplo `iteso.libs.compras`), y el `Principal` con el menú final irá también en el paquete por defecto.
 
 ## Contrato para el Integrante 2 (compras)
 
@@ -91,6 +105,7 @@ try {
 | Polimorfismo | `getTipo()` abstracto y `toString()` sobrescrito en cada subtipo; `Inventario` trabaja con `Producto`. |
 | Interfaces | `Producto implements Comparable<Producto>`; interfaz funcional `Accion` en las pruebas. |
 | Enumeraciones | `Plataforma`, `Genero`, `TipoAccesorio` (con constructor y atributo). |
-| Excepciones | `DatoInvalidoException`, `ProductoNoEncontradoException` en `tienda.excepciones`. |
+| Excepciones | `DatoInvalidoException`, `ProductoNoEncontradoException` en `iteso.libs.excepciones`. |
+| Paquetes | `iteso.libs.productos`, `iteso.libs.inventario`, `iteso.libs.excepciones`; solo el `main` en el paquete por defecto. |
 | Contenedores genéricos | `ArrayList<Producto>`, `List<Producto>`, método genérico `validarNoNulo<T>`. |
 | Investigado por cuenta propia | Streams y lambdas (`stream().filter().sorted().toList()`, `System.out::println`), `Collections.unmodifiableList`, `String.format` con `Locale`. |

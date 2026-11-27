@@ -1,10 +1,10 @@
-package tienda;
-
 import java.lang.reflect.Modifier;
 import java.util.List;
 
-import tienda.excepciones.DatoInvalidoException;
-import tienda.excepciones.ProductoNoEncontradoException;
+import iteso.libs.excepciones.DatoInvalidoException;
+import iteso.libs.excepciones.ProductoNoEncontradoException;
+import iteso.libs.inventario.Inventario;
+import iteso.libs.productos.*;
 
 /**
  * Pruebas basicas del modulo de productos e inventario (README, seccion 8).

@@ -1,8 +1,8 @@
-package tienda;
+package iteso.libs.productos;
 
 import java.util.Locale;
 
-import tienda.excepciones.DatoInvalidoException;
+import iteso.libs.excepciones.DatoInvalidoException;
 
 /**
  * Datos comunes a todos los productos de la tienda. Es abstracta porque no se

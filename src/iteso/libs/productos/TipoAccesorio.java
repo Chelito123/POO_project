@@ -1,4 +1,4 @@
-package tienda;
+package iteso.libs.productos;
 
 /**
  * Tipos de accesorio que maneja la tienda.

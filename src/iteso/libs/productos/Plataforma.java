@@ -1,4 +1,4 @@
-package tienda;
+package iteso.libs.productos;
 
 /**
  * Plataformas que maneja la tienda.

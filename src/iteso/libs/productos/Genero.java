@@ -1,4 +1,4 @@
-package tienda;
+package iteso.libs.productos;
 
 /**
  * Generos de videojuegos que maneja la tienda.

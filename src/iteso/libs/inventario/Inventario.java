@@ -1,12 +1,13 @@
-package tienda;
+package iteso.libs.inventario;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
-import tienda.excepciones.DatoInvalidoException;
-import tienda.excepciones.ProductoNoEncontradoException;
+import iteso.libs.excepciones.DatoInvalidoException;
+import iteso.libs.excepciones.ProductoNoEncontradoException;
+import iteso.libs.productos.Producto;
 
 /**
  * Administra el catalogo de productos y sus existencias.

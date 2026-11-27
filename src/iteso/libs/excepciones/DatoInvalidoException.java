@@ -1,4 +1,4 @@
-package tienda.excepciones;
+package iteso.libs.excepciones;
 
 /**
  * Se lanza cuando un dato de un producto o del inventario no cumple las reglas

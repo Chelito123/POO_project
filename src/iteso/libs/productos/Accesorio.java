@@ -1,6 +1,6 @@
-package tienda;
+package iteso.libs.productos;
 
-import tienda.excepciones.DatoInvalidoException;
+import iteso.libs.excepciones.DatoInvalidoException;
 
 public class Accesorio extends Producto {
 

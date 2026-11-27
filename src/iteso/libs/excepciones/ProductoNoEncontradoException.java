@@ -1,4 +1,4 @@
-package tienda.excepciones;
+package iteso.libs.excepciones;
 
 /**
  * Se lanza cuando se busca en el inventario un ID que no esta registrado.
