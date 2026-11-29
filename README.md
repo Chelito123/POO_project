@@ -5,14 +5,39 @@ Proyecto Eclipse `TiendaVideojuegos` (Java 17 o superior, sin bibliotecas extern
 ## Cómo abrirlo y probarlo
 
 1. Eclipse → *File → Import → Existing Projects into Workspace* → seleccionar la carpeta del repo.
-2. Ejecutar `PruebasInventario` (*Run As → Java Application*). Debe terminar con `Pruebas: 37/37 correctas`.
+2. Ejecutar `Principal` (*Run As → Java Application*) para usar la tienda desde la consola.
+3. Ejecutar `PruebasInventario` para las pruebas del inventario. Debe terminar con `Pruebas: 37/37 correctas`.
 
-Desde terminal:
+Ejecutable ya compilado (Java 17 o superior):
+
+```bash
+java -jar TiendaVideojuegos.jar
+```
+
+Compilar y regenerar el `.jar` desde terminal:
 
 ```bash
 javac -encoding UTF-8 -d bin src/*.java src/iteso/libs/*/*.java
 java -cp bin PruebasInventario
+jar --create --file TiendaVideojuegos.jar --main-class Principal -C bin .
 ```
+
+## Menú de `Principal`
+
+Al iniciar carga un catálogo de 8 productos y pide nombre y correo del cliente.
+
+| Opción | Acción | Usa |
+|---|---|---|
+| 1 | Ver catálogo (ordenado por nombre) | `Inventario.mostrarProductos` |
+| 2 | Buscar producto por nombre | `Inventario.buscarPorNombre` |
+| 3 | Agregar producto al carrito | `Inventario.buscarPorId`, `Carrito.agregarProducto` |
+| 4 | Ver carrito (con descuento de 10% desde $2000) | `Carrito.mostrarCarrito` |
+| 5 | Quitar producto del carrito | `Carrito.eliminarProducto` |
+| 6 | Confirmar compra e imprimir ticket | `Compra.confirmarCompra`, `Compra.mostrarTicket` |
+| 7 | [Admin] Registrar producto | `Inventario.registrarProducto` + enums |
+| 8 | [Admin] Modificar precio | `Inventario.modificarPrecio` |
+| 9 | [Admin] Actualizar existencias | `Inventario.actualizarExistencias` |
+| 0 | Salir | |
 
 ## Estructura
 
@@ -20,7 +45,8 @@ Como en los ejemplos de clase, las clases reutilizables van en paquetes `iteso.l
 
 ```text
 src/
-├── PruebasInventario.java         main: pruebas básicas del módulo
+├── Principal.java                 main: menú de la tienda (integra ambos módulos)
+├── PruebasInventario.java         main: pruebas básicas del inventario
 └── iteso/libs/
     ├── productos/
     │   ├── Producto.java          clase abstracta base (id, nombre, precio, existencias)
@@ -32,12 +58,18 @@ src/
     │   └── TipoAccesorio.java     enum: CONTROL, AUDIFONOS, CARGADOR, ALMACENAMIENTO, OTRO
     ├── inventario/
     │   └── Inventario.java        catálogo y existencias (ArrayList<Producto>)
+    ├── compras/                   Integrante 2
+    │   ├── Descontable.java       interfaz: calcularDescuento()
+    │   ├── Carrito.java           implements Descontable; ArrayList<DetalleCompra>
+    │   ├── DetalleCompra.java     producto + cantidad + subtotal
+    │   ├── Compra.java            confirma la compra, descuenta existencias, imprime ticket
+    │   └── Cliente.java           id, nombre, correo
     └── excepciones/
         ├── DatoInvalidoException.java
         └── ProductoNoEncontradoException.java
 ```
 
-Imports que necesita el Integrante 2:
+Imports que usa el módulo de compras:
 
 ```java
 import iteso.libs.productos.*;
@@ -45,7 +77,7 @@ import iteso.libs.inventario.Inventario;
 import iteso.libs.excepciones.*;
 ```
 
-El módulo de compras debería seguir la misma convención (por ejemplo `iteso.libs.compras`), y el `Principal` con el menú final irá también en el paquete por defecto.
+El código del Integrante 2 llegó en el paquete `proyecto`; al integrarlo solo se cambió la línea `package`, se agregaron los imports de arriba y `throws DatoInvalidoException` en `Compra.confirmarCompra()` (porque `setExistencias` valida). El original está en el commit *"Agregar modulo de compras del Integrante 2 (archivos originales sin cambios)"*.
 
 ## Contrato para el Integrante 2 (compras)
 
@@ -97,15 +129,15 @@ try {
 }
 ```
 
-## Competencias de la rúbrica cubiertas por este módulo
+## Competencias de la rúbrica cubiertas
 
 | Competencia | Dónde |
 |---|---|
 | Herencia | `Videojuego`, `Consola`, `Accesorio` extienden `Producto` (abstracta). |
 | Polimorfismo | `getTipo()` abstracto y `toString()` sobrescrito en cada subtipo; `Inventario` trabaja con `Producto`. |
-| Interfaces | `Producto implements Comparable<Producto>`; interfaz funcional `Accion` en las pruebas. |
+| Interfaces | `Carrito implements Descontable`; `Producto implements Comparable<Producto>`; interfaz funcional `Accion` en las pruebas. |
 | Enumeraciones | `Plataforma`, `Genero`, `TipoAccesorio` (con constructor y atributo). |
 | Excepciones | `DatoInvalidoException`, `ProductoNoEncontradoException` en `iteso.libs.excepciones`. |
-| Paquetes | `iteso.libs.productos`, `iteso.libs.inventario`, `iteso.libs.excepciones`; solo el `main` en el paquete por defecto. |
-| Contenedores genéricos | `ArrayList<Producto>`, `List<Producto>`, método genérico `validarNoNulo<T>`. |
-| Investigado por cuenta propia | Streams y lambdas (`stream().filter().sorted().toList()`, `System.out::println`), `Collections.unmodifiableList`, `String.format` con `Locale`. |
+| Paquetes | `iteso.libs.productos`, `iteso.libs.inventario`, `iteso.libs.compras`, `iteso.libs.excepciones`; solo las clases con `main` en el paquete por defecto. |
+| Contenedores genéricos | `ArrayList<Producto>`, `ArrayList<DetalleCompra>`, `List<Producto>`; métodos genéricos `validarNoNulo<T>` y `Principal.elegir<E extends Enum<E>>`. |
+| Investigado por cuenta propia | Streams y lambdas (`stream().filter().sorted().toList()`, `System.out::println`), `Collections.unmodifiableList`, `String.format` con `Locale`, `switch` con flechas y multi-catch en `Principal`. |
