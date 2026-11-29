@@ -6,6 +6,9 @@ import iteso.libs.productos.Producto;
 
 public class Carrito implements Descontable {
 
+    public static final double MONTO_MINIMO_DESCUENTO = 2000;
+    public static final double PORCENTAJE_DESCUENTO = 0.10;
+
     private ArrayList<DetalleCompra> detalles;
 
     public Carrito() {
@@ -68,8 +71,8 @@ public class Carrito implements Descontable {
     @Override
     public double calcularDescuento() {
 
-        if (calcularSubtotal() >= 2000) {
-            return calcularSubtotal() * 0.10;
+        if (calcularSubtotal() >= MONTO_MINIMO_DESCUENTO) {
+            return calcularSubtotal() * PORCENTAJE_DESCUENTO;
         }
 
         return 0;
@@ -105,8 +108,8 @@ public class Carrito implements Descontable {
         }
 
         System.out.println("------------------------------");
-        System.out.println("Subtotal: $" + calcularSubtotal());
-        System.out.println("Descuento: $" + calcularDescuento());
-        System.out.println("Total: $" + calcularTotal());
+        System.out.printf("Subtotal: $%.2f%n", calcularSubtotal());
+        System.out.printf("Descuento: $%.2f%n", calcularDescuento());
+        System.out.printf("Total: $%.2f%n", calcularTotal());
     }
 }

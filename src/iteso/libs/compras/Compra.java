@@ -18,7 +18,6 @@ public class Compra {
 
     public Compra(Cliente cliente, Carrito carrito) {
 
-        this.id = contador++;
         this.cliente = cliente;
         this.detalles = new ArrayList<>(carrito.getDetalles());
 
@@ -50,6 +49,7 @@ public class Compra {
             );
         }
 
+        id = contador++; // el numero se asigna solo a compras confirmadas
         return true;
     }
 
@@ -66,9 +66,9 @@ public class Compra {
         }
 
         System.out.println("----------------------------");
-        System.out.println("Subtotal: $" + subtotal);
-        System.out.println("Descuento: $" + descuento);
-        System.out.println("TOTAL: $" + total);
+        System.out.printf("Subtotal: $%.2f%n", subtotal);
+        System.out.printf("Descuento: $%.2f%n", descuento);
+        System.out.printf("TOTAL: $%.2f%n", total);
         System.out.println("============================");
     }
 

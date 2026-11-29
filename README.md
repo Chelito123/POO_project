@@ -6,7 +6,7 @@ Proyecto Eclipse `TiendaVideojuegos` (Java 17 o superior, sin bibliotecas extern
 
 1. Eclipse → *File → Import → Existing Projects into Workspace* → seleccionar la carpeta del repo.
 2. Ejecutar `Principal` (*Run As → Java Application*) para usar la tienda desde la consola.
-3. Ejecutar `PruebasInventario` para las pruebas del inventario. Debe terminar con `Pruebas: 37/37 correctas`.
+3. Ejecutar `PruebasInventario` para las pruebas del inventario. Debe terminar con `Pruebas: 43/43 correctas`.
 
 Ejecutable ya compilado (Java 17 o superior):
 
@@ -77,7 +77,7 @@ import iteso.libs.inventario.Inventario;
 import iteso.libs.excepciones.*;
 ```
 
-El código del Integrante 2 llegó en el paquete `proyecto`; al integrarlo solo se cambió la línea `package`, se agregaron los imports de arriba y `throws DatoInvalidoException` en `Compra.confirmarCompra()` (porque `setExistencias` valida). El original está en el commit *"Agregar modulo de compras del Integrante 2 (archivos originales sin cambios)"*.
+El código del Integrante 2 llegó en el paquete `proyecto`; al integrarlo solo se cambió la línea `package`, se agregaron los imports de arriba y `throws DatoInvalidoException` en `Compra.confirmarCompra()` (porque `setExistencias` valida). El original está en el commit *"Agregar modulo de compras del Integrante 2 (archivos originales sin cambios)"*. Después se corrigió: montos con dos decimales, constantes `MONTO_MINIMO_DESCUENTO` y `PORCENTAJE_DESCUENTO` en `Carrito`, validación de nombre y correo en `Cliente`, y `Compra` solo gasta número de compra cuando se confirma.
 
 ## Contrato para el Integrante 2 (compras)
 

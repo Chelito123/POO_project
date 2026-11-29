@@ -33,7 +33,14 @@ public class Principal {
 		}
 
 		System.out.println("===== TIENDA DE VIDEOJUEGOS =====");
-		Cliente cliente = new Cliente(1, leerTexto("Nombre del cliente: "), leerTexto("Correo del cliente: "));
+		Cliente cliente = null;
+		while (cliente == null) {
+			try {
+				cliente = new Cliente(1, leerTexto("Nombre del cliente: "), leerTexto("Correo del cliente: "));
+			} catch (DatoInvalidoException e) {
+				System.out.println("Error: " + e.getMessage());
+			}
+		}
 
 		int opcion;
 		do {

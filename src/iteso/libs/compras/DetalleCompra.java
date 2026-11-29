@@ -28,6 +28,6 @@ public class DetalleCompra {
     public String toString() {
         return producto.getNombre() +
                " x" + cantidad +
-               " = $" + calcularSubtotal();
+               String.format(" = $%.2f", calcularSubtotal());
     }
 }

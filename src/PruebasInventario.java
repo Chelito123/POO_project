@@ -1,6 +1,9 @@
 import java.lang.reflect.Modifier;
 import java.util.List;
 
+import iteso.libs.compras.Carrito;
+import iteso.libs.compras.Cliente;
+import iteso.libs.compras.Compra;
 import iteso.libs.excepciones.DatoInvalidoException;
 import iteso.libs.excepciones.ProductoNoEncontradoException;
 import iteso.libs.inventario.Inventario;
@@ -134,6 +137,24 @@ public class PruebasInventario {
 		Videojuego mismoId = new Videojuego(1, "Copia", 1, 1, Plataforma.PC, Genero.AVENTURA);
 		verificar("equals compara por ID", juego.equals(mismoId) && juego.hashCode() == mismoId.hashCode());
 		verificar("compareTo ordena por nombre", control.compareTo(juego) < 0 && juego.compareTo(consola) < 0);
+
+		// Integracion con el modulo de compras (Integrante 2)
+		Carrito carrito = new Carrito();
+		Videojuego caro = new Videojuego(30, "Juego caro", 1000, 5, Plataforma.PC, Genero.ACCION);
+		carrito.agregarProducto(caro, 1);
+		verificar("Sin descuento debajo de $2000", carrito.calcularDescuento() == 0);
+		carrito.agregarProducto(caro, 1);
+		verificar("10% de descuento desde $2000", carrito.calcularDescuento() == 200.0);
+		verificar("Montos con dos decimales", carrito.getDetalles().get(0).toString().endsWith("$2000.00"));
+		verificarExcepcion("No se permite cliente con correo invalido", DatoInvalidoException.class,
+				() -> new Cliente(1, "Ana", "sin-arroba"));
+		Cliente ana = new Cliente(1, "Ana", "ana@iteso.mx");
+		caro.setExistencias(1);
+		verificar("No se confirma una compra sin existencias", !new Compra(ana, carrito).confirmarCompra());
+		caro.setExistencias(5);
+		Compra compra = new Compra(ana, carrito);
+		verificar("Una compra fallida no gasta numero de compra",
+				compra.confirmarCompra() && compra.getId() == 1 && caro.getExistencias() == 3);
 
 		System.out.println("\nCatalogo ordenado por nombre:");
 		inventario.mostrarProductos();
