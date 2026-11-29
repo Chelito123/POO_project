@@ -21,27 +21,21 @@ public class Carrito implements Descontable {
             return false;
         }
 
+        int enCarrito = 0;
+
         for (DetalleCompra detalle : detalles) {
             if (detalle.getProducto() == producto) {
-
-                int nuevaCantidad = detalle.getCantidad() + cantidad;
-
-                if (nuevaCantidad > producto.getExistencias()) {
-                    return false;
-                }
-
-                detalles.remove(detalle);
-                detalles.add(new DetalleCompra(producto, nuevaCantidad));
-
-                return true;
+                enCarrito = detalle.getCantidad();
             }
         }
 
-        if (cantidad > producto.getExistencias()) {
+        // Se compara con una resta para que una cantidad enorme no desborde el int
+        if (cantidad > producto.getExistencias() - enCarrito) {
             return false;
         }
 
-        detalles.add(new DetalleCompra(producto, cantidad));
+        detalles.removeIf(detalle -> detalle.getProducto() == producto);
+        detalles.add(new DetalleCompra(producto, enCarrito + cantidad));
 
         return true;
     }

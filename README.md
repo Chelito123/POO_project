@@ -6,9 +6,9 @@ Proyecto Eclipse `TiendaVideojuegos` (Java 17 o superior, sin bibliotecas extern
 
 1. Eclipse → *File → Import → Existing Projects into Workspace* → seleccionar la carpeta del repo.
 2. Ejecutar `Principal` (*Run As → Java Application*) para usar la tienda desde la consola.
-3. Ejecutar `PruebasInventario` para las pruebas del inventario. Debe terminar con `Pruebas: 43/43 correctas`.
+3. Ejecutar `PruebasInventario` para las pruebas del inventario y del carrito. Debe terminar con `Pruebas: 44/44 correctas`.
 
-Ejecutable ya compilado (Java 17 o superior):
+Ejecutable ya compilado (Java 17 o superior). Es un programa de consola: en Windows, doble clic en **`ejecutar.bat`** (no en el `.jar`, que con doble clic abre sin consola y no se ve nada), o desde una terminal:
 
 ```bash
 java -jar TiendaVideojuegos.jar

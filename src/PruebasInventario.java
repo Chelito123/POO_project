@@ -146,6 +146,8 @@ public class PruebasInventario {
 		carrito.agregarProducto(caro, 1);
 		verificar("10% de descuento desde $2000", carrito.calcularDescuento() == 200.0);
 		verificar("Montos con dos decimales", carrito.getDetalles().get(0).toString().endsWith("$2000.00"));
+		verificar("Una cantidad enorme no desborda el carrito",
+				!carrito.agregarProducto(caro, Integer.MAX_VALUE) && carrito.calcularSubtotal() == 2000);
 		verificarExcepcion("No se permite cliente con correo invalido", DatoInvalidoException.class,
 				() -> new Cliente(1, "Ana", "sin-arroba"));
 		Cliente ana = new Cliente(1, "Ana", "ana@iteso.mx");

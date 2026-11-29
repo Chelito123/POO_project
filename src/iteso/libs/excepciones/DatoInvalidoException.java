@@ -8,14 +8,7 @@ public class DatoInvalidoException extends Exception {
 
 	private static final long serialVersionUID = 1L;
 
-	private final String campo;
-
 	public DatoInvalidoException(String campo, Object valor, String motivo) {
 		super("Dato invalido en '" + campo + "' (" + valor + "): " + motivo);
-		this.campo = campo;
-	}
-
-	public String getCampo() {
-		return campo;
 	}
 }
