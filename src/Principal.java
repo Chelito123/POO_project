@@ -11,8 +11,7 @@ import iteso.libs.productos.*;
 
 /**
  * Menu principal de la tienda: une el modulo de productos e inventario
- * (Adrian Marcelo Ballesteros Herrera) con el modulo de carrito y compras
- * (Manuel Sebastian Reyes Campos).
+ * con el modulo de carrito y compras.
  */
 public class Principal {
 

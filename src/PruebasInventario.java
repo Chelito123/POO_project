@@ -138,7 +138,7 @@ public class PruebasInventario {
 		verificar("equals compara por ID", juego.equals(mismoId) && juego.hashCode() == mismoId.hashCode());
 		verificar("compareTo ordena por nombre", control.compareTo(juego) < 0 && juego.compareTo(consola) < 0);
 
-		// Integracion con el modulo de compras (Manuel Sebastian Reyes Campos)
+		// Integracion con el modulo de compras
 		Carrito carrito = new Carrito();
 		Videojuego caro = new Videojuego(30, "Juego caro", 1000, 5, Plataforma.PC, Genero.ACCION);
 		carrito.agregarProducto(caro, 1);
