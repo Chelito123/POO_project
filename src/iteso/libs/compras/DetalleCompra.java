@@ -1,5 +1,6 @@
-package proyecto;
+package iteso.libs.compras;
 
+import iteso.libs.productos.Producto;
 
 public class DetalleCompra {
 

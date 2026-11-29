@@ -1,7 +1,8 @@
-package proyecto;
+package iteso.libs.compras;
 
 
 import java.util.ArrayList;
+import iteso.libs.productos.Producto;
 
 public class Carrito implements Descontable {
 

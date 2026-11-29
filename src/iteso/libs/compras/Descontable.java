@@ -1,4 +1,4 @@
-package proyecto;
+package iteso.libs.compras;
 
 
 public interface Descontable {

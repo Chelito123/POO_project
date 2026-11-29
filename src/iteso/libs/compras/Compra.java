@@ -1,7 +1,9 @@
-package proyecto;
+package iteso.libs.compras;
 
 
 import java.util.ArrayList;
+import iteso.libs.excepciones.DatoInvalidoException;
+import iteso.libs.productos.Producto;
 
 public class Compra {
 
@@ -25,7 +27,7 @@ public class Compra {
         this.total = carrito.calcularTotal();
     }
 
-    public boolean confirmarCompra() {
+    public boolean confirmarCompra() throws DatoInvalidoException {
 
         if (detalles.isEmpty()) {
             return false;
