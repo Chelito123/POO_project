@@ -1,0 +1,80 @@
+package proyecto;
+
+
+import java.util.ArrayList;
+
+public class Compra {
+
+    private static int contador = 1;
+
+    private int id;
+    private Cliente cliente;
+    private ArrayList<DetalleCompra> detalles;
+    private double subtotal;
+    private double descuento;
+    private double total;
+
+    public Compra(Cliente cliente, Carrito carrito) {
+
+        this.id = contador++;
+        this.cliente = cliente;
+        this.detalles = new ArrayList<>(carrito.getDetalles());
+
+        this.subtotal = carrito.calcularSubtotal();
+        this.descuento = carrito.calcularDescuento();
+        this.total = carrito.calcularTotal();
+    }
+
+    public boolean confirmarCompra() {
+
+        if (detalles.isEmpty()) {
+            return false;
+        }
+
+        for (DetalleCompra detalle : detalles) {
+
+            if (detalle.getCantidad() >
+                detalle.getProducto().getExistencias()) {
+                return false;
+            }
+        }
+
+        for (DetalleCompra detalle : detalles) {
+
+            Producto producto = detalle.getProducto();
+
+            producto.setExistencias(
+                producto.getExistencias() - detalle.getCantidad()
+            );
+        }
+
+        return true;
+    }
+
+    public void mostrarTicket() {
+
+        System.out.println("\n===== TICKET DE COMPRA =====");
+        System.out.println("Compra #" + id);
+        System.out.println(cliente);
+
+        System.out.println("\nProductos:");
+
+        for (DetalleCompra detalle : detalles) {
+            System.out.println(detalle);
+        }
+
+        System.out.println("----------------------------");
+        System.out.println("Subtotal: $" + subtotal);
+        System.out.println("Descuento: $" + descuento);
+        System.out.println("TOTAL: $" + total);
+        System.out.println("============================");
+    }
+
+    public double getTotal() {
+        return total;
+    }
+
+    public int getId() {
+        return id;
+    }
+}
