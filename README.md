@@ -4,8 +4,8 @@ Proyecto Eclipse `TiendaVideojuegos` (Java 17 o superior, sin bibliotecas extern
 
 ## Autores
 
-- **Adrián Marcelo Ballesteros Herrera**: productos, inventario, excepciones, menú `Principal` y pruebas.
-- **Manuel Sebastian Reyes Campos**: carrito, clientes y compras.
+- Adrián Marcelo Ballesteros Herrera
+- Manuel Sebastian Reyes Campos
 
 ## Cómo abrirlo y probarlo
 
