@@ -77,8 +77,6 @@ import iteso.libs.inventario.Inventario;
 import iteso.libs.excepciones.*;
 ```
 
-El código del Integrante 2 llegó en el paquete `proyecto`; al integrarlo solo se cambió la línea `package`, se agregaron los imports de arriba y `throws DatoInvalidoException` en `Compra.confirmarCompra()` (porque `setExistencias` valida). El original está en el commit *"Agregar modulo de compras del Integrante 2 (archivos originales sin cambios)"*. Después se corrigió: montos con dos decimales, constantes `MONTO_MINIMO_DESCUENTO` y `PORCENTAJE_DESCUENTO` en `Carrito`, validación de nombre y correo en `Cliente`, y `Compra` solo gasta número de compra cuando se confirma.
-
 ## Contrato para el Integrante 2 (compras)
 
 Ambas excepciones son *checked* (`extends Exception`): hay que atraparlas con `try/catch` o declararlas con `throws`. Todos los métodos de `Inventario` que reciben un `id` lanzan `ProductoNoEncontradoException` si ese ID no existe. Los setters de `Producto` son `final`, así que ninguna subclase puede saltarse la validación.
