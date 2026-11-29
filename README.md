@@ -2,6 +2,11 @@
 
 Proyecto Eclipse `TiendaVideojuegos` (Java 17 o superior, sin bibliotecas externas).
 
+## Autores
+
+- **Adrián Marcelo Ballesteros Herrera**: productos, inventario, excepciones, menú `Principal` y pruebas.
+- **Manuel Sebastian Reyes Campos**: carrito, clientes y compras.
+
 ## Cómo abrirlo y probarlo
 
 1. Eclipse → *File → Import → Existing Projects into Workspace* → seleccionar la carpeta del repo.
@@ -58,7 +63,7 @@ src/
     │   └── TipoAccesorio.java     enum: CONTROL, AUDIFONOS, CARGADOR, ALMACENAMIENTO, OTRO
     ├── inventario/
     │   └── Inventario.java        catálogo y existencias (ArrayList<Producto>)
-    ├── compras/                   Integrante 2
+    ├── compras/                   carrito y compras
     │   ├── Descontable.java       interfaz: calcularDescuento()
     │   ├── Carrito.java           implements Descontable; ArrayList<DetalleCompra>
     │   ├── DetalleCompra.java     producto + cantidad + subtotal
@@ -77,7 +82,7 @@ import iteso.libs.inventario.Inventario;
 import iteso.libs.excepciones.*;
 ```
 
-## Contrato para el Integrante 2 (compras)
+## Contrato del inventario para el módulo de compras
 
 Ambas excepciones son *checked* (`extends Exception`): hay que atraparlas con `try/catch` o declararlas con `throws`. Todos los métodos de `Inventario` que reciben un `id` lanzan `ProductoNoEncontradoException` si ese ID no existe. Los setters de `Producto` son `final`, así que ninguna subclase puede saltarse la validación.
 
